@@ -44,6 +44,17 @@
   --cof-major-chip: rgba(255, 232, 208, 0.7);
   --cof-minor-chip: rgba(210, 226, 245, 0.7);
   --cof-dim-chip: rgba(244, 238, 230, 0.8);
+  --tn-major: rgba(232, 196, 150, 0.16);
+  --tn-minor: rgba(150, 182, 222, 0.16);
+  --tn-major-key: rgba(226, 160, 84, 0.42);
+  --tn-minor-key: rgba(108, 152, 208, 0.4);
+  --tn-current: rgba(214, 104, 36, 0.62);
+  --tn-current-minor: rgba(46, 104, 176, 0.58);
+  --tn-preview: rgba(47, 140, 96, 0.32);
+  --tn-path: rgba(160, 72, 20, 0.85);
+  --tn-edge: rgba(31, 27, 22, 0.16);
+  --tn-leaving: #c2412d;
+  --tn-arriving: #2f8a5f;
   color-scheme: light;
 
   /* Desktop-first layout + sizing tokens */
@@ -101,6 +112,17 @@
   --cof-major-chip: rgba(91, 66, 37, 0.35);
   --cof-minor-chip: rgba(46, 66, 92, 0.35);
   --cof-dim-chip: rgba(58, 58, 58, 0.35);
+  --tn-major: rgba(226, 170, 92, 0.07);
+  --tn-minor: rgba(120, 170, 230, 0.07);
+  --tn-major-key: rgba(226, 170, 92, 0.3);
+  --tn-minor-key: rgba(120, 170, 230, 0.3);
+  --tn-current: rgba(240, 150, 70, 0.62);
+  --tn-current-minor: rgba(90, 150, 230, 0.62);
+  --tn-preview: rgba(122, 215, 168, 0.28);
+  --tn-path: rgba(255, 196, 120, 0.9);
+  --tn-edge: rgba(255, 255, 255, 0.14);
+  --tn-leaving: #ff8a73;
+  --tn-arriving: #7ad7a8;
   color-scheme: dark;
 }
 
@@ -199,21 +221,37 @@ select {
   display: grid;
   gap: 14px;
 }
-.tabSwitchButton {
+.tabSwitch {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
   background: var(--surface-muted);
-  color: var(--text);
-  padding: 6px 12px;
+  box-shadow: var(--control-highlight);
+}
+.tabSwitchOption {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  padding: 5px 12px;
+  font: inherit;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.2px;
   cursor: pointer;
-  box-shadow: var(--control-highlight);
 }
-.tabSwitchButton:focus-visible {
+.tabSwitchOption:hover {
+  color: var(--text);
+}
+.tabSwitchOption.isSelected {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.tabSwitchOption:focus-visible {
   outline: none;
-  border-color: var(--border-emphasis);
   box-shadow: var(--ring);
 }
 .tabPanel {
@@ -1142,4 +1180,553 @@ select {
   /* Root emphasis */
   filter: saturate(1.15) brightness(1.03) contrast(1.05);
   border-color: var(--border-emphasis);
+}
+
+/* Tonnetz tool */
+.tnLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);
+  gap: 16px;
+  align-items: start;
+}
+.tnStage {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.tnRail {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.tnSectionTitle {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+}
+.tnCard {
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+.tnHint,
+.tnMoveExplain,
+.tnPatternNote {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+/* Toolbar: current chord + moves */
+.tnToolbar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tnCurrent {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+}
+.tnCurrentName {
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.tnCurrentRoman {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-muted);
+}
+.tnCurrentTones {
+  display: flex;
+  gap: 6px;
+}
+.tnTone {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 700;
+}
+.tnTone small {
+  font-size: 10px;
+  color: var(--muted);
+}
+.tnMoves {
+  display: flex;
+  gap: 8px;
+}
+.tnMove {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 118px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--control-highlight);
+}
+.tnMove:hover,
+.tnMove.isPreview {
+  border-color: var(--border-emphasis);
+  background: var(--surface-strong);
+}
+.tnMove:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+.tnMoveOp {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  background: var(--text);
+  color: var(--panel);
+}
+.tnMoveBody {
+  display: grid;
+  gap: 2px;
+}
+.tnMoveTarget {
+  font-weight: 800;
+  font-size: 15px;
+}
+.tnMoveMotion {
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+/* Lattice */
+.tnCanvas {
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+.tnSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.tnWorld {
+  transition: transform 420ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+.tnTri {
+  cursor: pointer;
+}
+.tnTri polygon {
+  stroke: var(--tn-edge);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition: fill 160ms ease;
+}
+.tnTri.isMajor polygon {
+  fill: var(--tn-major);
+}
+.tnTri.isMinor polygon {
+  fill: var(--tn-minor);
+}
+.tnTri.isMajor.isInKey polygon {
+  fill: var(--tn-major-key);
+}
+.tnTri.isMinor.isInKey polygon {
+  fill: var(--tn-minor-key);
+}
+.tnTri:hover polygon {
+  stroke: var(--border-emphasis);
+  stroke-width: 1.5;
+}
+.tnTri.isTwin polygon {
+  stroke: var(--tn-path);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.tnTri.isNeighbour polygon {
+  stroke: var(--border-emphasis);
+  stroke-width: 1.5;
+}
+.tnTri.isPreview polygon {
+  fill: var(--tn-preview);
+  stroke: var(--tn-arriving);
+  stroke-width: 2.5;
+  stroke-dasharray: none;
+}
+.tnTri.isCurrent polygon {
+  stroke: var(--text);
+  stroke-width: 2.5;
+  stroke-dasharray: none;
+}
+.tnTri.isCurrent.isMajor polygon {
+  fill: var(--tn-current);
+}
+.tnTri.isCurrent.isMinor polygon {
+  fill: var(--tn-current-minor);
+}
+.tnTriLabel {
+  fill: var(--text-strong);
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.tnTri.isOutOfKey .tnTriLabel {
+  fill: var(--text-faint);
+  font-weight: 500;
+}
+.tnTri.isCurrent .tnTriLabel {
+  fill: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+}
+.tnTriRoman {
+  fill: var(--text-soft);
+  font-size: 9px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.tnPathSeg {
+  stroke: var(--tn-path);
+  stroke-width: 3;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.tnPathSeg.isJump {
+  stroke-dasharray: 2 6;
+}
+
+.tnNode {
+  pointer-events: none;
+}
+.tnNodeBase {
+  fill: var(--panel);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+.tnNodeTint {
+  fill: transparent;
+}
+.tnNodeLabel {
+  fill: var(--text-strong);
+  font-size: 11px;
+  font-weight: 700;
+}
+.tnNode.isOutOfKey .tnNodeLabel {
+  fill: var(--text-faint);
+  font-weight: 500;
+}
+.tnNode.isTonic .tnNodeBase {
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+.tnNode.isChordTone .tnNodeBase {
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+.tnNode.isChordTone .tnNodeLabel {
+  fill: var(--text);
+  font-weight: 800;
+}
+.tnNode.isLeaving .tnNodeBase {
+  stroke: var(--tn-leaving);
+  stroke-width: 3;
+  stroke-dasharray: 4 3;
+}
+.tnNode.isArriving .tnNodeBase {
+  stroke: var(--tn-arriving);
+  stroke-width: 3;
+}
+.tnDeg-1 .tnNodeTint { fill: hsl(8 70% 50% / 0.4); }
+.tnDeg-2 .tnNodeTint { fill: hsl(28 70% 55% / 0.32); }
+.tnDeg-3 .tnNodeTint { fill: hsl(50 75% 55% / 0.34); }
+.tnDeg-4 .tnNodeTint { fill: hsl(120 45% 50% / 0.3); }
+.tnDeg-5 .tnNodeTint { fill: hsl(200 55% 50% / 0.3); }
+.tnDeg-6 .tnNodeTint { fill: hsl(235 55% 55% / 0.3); }
+.tnDeg-7 .tnNodeTint { fill: hsl(285 55% 55% / 0.3); }
+
+.tnBadge {
+  cursor: pointer;
+}
+.tnBadge circle {
+  fill: var(--text);
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+.tnBadge text {
+  fill: var(--panel);
+  font-size: 10px;
+  font-weight: 800;
+}
+.tnBadge.isPreview circle {
+  fill: var(--tn-arriving);
+}
+
+.tnCompass {
+  pointer-events: none;
+}
+.tnCompass rect {
+  fill: var(--panel);
+  stroke: var(--border-subtle);
+  opacity: 0.9;
+}
+.tnCompass line {
+  stroke: var(--text-soft);
+  stroke-width: 1.5;
+}
+.tnArrowHead {
+  fill: var(--text-soft);
+}
+.tnCompass text {
+  fill: var(--text-soft);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Controls, trail, patterns */
+.tnControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tnButton,
+.tnPattern,
+.tnKeyChip,
+.tnTrailChord {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-muted);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tnButton {
+  padding: 5px 12px;
+}
+.tnButton:disabled,
+.tnTrailChord:disabled {
+  cursor: default;
+}
+.tnButton:disabled {
+  opacity: 0.45;
+}
+.tnButton:focus-visible,
+.tnPattern:focus-visible,
+.tnKeyChip:focus-visible,
+.tnTrailChord:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+.tnToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-soft);
+  margin-left: 4px;
+}
+.tnToggle strong {
+  color: var(--text);
+}
+.tnKbd {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+}
+kbd {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-strong);
+}
+.tnTrail {
+  display: grid;
+  gap: 6px;
+}
+.tnTrailHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tnLinkButton {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+.tnTrailList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.tnTrailItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.tnTrailOp {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--tn-path);
+}
+.tnTrailChord {
+  padding: 3px 9px;
+}
+.tnTrailChord.isCurrent {
+  background: var(--text);
+  color: var(--panel);
+  border-color: var(--text);
+}
+.tnPatterns {
+  display: grid;
+  gap: 8px;
+}
+.tnPatternRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tnPattern {
+  display: grid;
+  gap: 2px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  text-align: left;
+}
+.tnPattern.isPlaying {
+  border-color: var(--tn-path);
+  box-shadow: 0 0 0 3px var(--tn-preview);
+}
+.tnPatternOps {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* Rail */
+.tnKeyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.tnKeyChip {
+  border-radius: 10px;
+  padding: 6px 8px;
+  display: grid;
+  gap: 2px;
+  text-align: left;
+}
+.tnKeyChip.isSelected {
+  border-color: var(--border-emphasis);
+  box-shadow: var(--ring);
+  background: var(--surface-strong);
+}
+.tnKeyRoman {
+  font-size: 11px;
+  color: var(--muted);
+}
+.tnKeyName {
+  font-size: 12px;
+}
+.tnLegendList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+.tnLegendList li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+.tnLegendList strong {
+  color: var(--text);
+}
+.tnExample {
+  display: block;
+  margin-top: 3px;
+  color: var(--text);
+  font-weight: 600;
+}
+.tnSwatch {
+  width: 24px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-strong);
+  background: var(--surface);
+}
+.tnSwatchMajor {
+  background: var(--tn-major-key);
+}
+.tnSwatchMinor {
+  background: var(--tn-minor-key);
+}
+.tnSwatchTwin {
+  border: 2px dashed var(--tn-path);
+  background: transparent;
+}
+.tnSwatchOp {
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--panel);
+  border-color: var(--text);
+}
+.tnSwatchInKey {
+  background: linear-gradient(135deg, var(--tn-major-key) 50%, var(--tn-minor-key) 50%);
+}
+.tnSwatchDegree {
+  border-radius: 999px;
+  width: 20px;
+  background: hsl(8 70% 50% / 0.4);
+  border: 2.5px solid var(--text);
+}
+
+@media (max-width: 1180px) {
+  .tnLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tnKbd {
+    margin-left: 0;
+  }
 }

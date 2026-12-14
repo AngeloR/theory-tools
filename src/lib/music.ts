@@ -20,7 +20,7 @@ export type SpelledNote = {
     text: string;   // e.g. "E♯" / "B♭"
 };
 
-const LETTER_TO_PC: Record<Letter, number> = {
+export const LETTER_TO_PC: Record<Letter, number> = {
     C: 0,
     D: 2,
     E: 4,
@@ -30,7 +30,7 @@ const LETTER_TO_PC: Record<Letter, number> = {
     B: 11,
 };
 
-const LETTERS: Letter[] = ["C", "D", "E", "F", "G", "A", "B"];
+export const LETTERS: Letter[] = ["C", "D", "E", "F", "G", "A", "B"];
 
 export const SCALES: ScaleDef[] = [
     {
