@@ -9,6 +9,7 @@ import {
   type DiatonicChord,
 } from "../lib/harmony";
 import { trackPendoEvent } from "../lib/pendo";
+import { isTonnetzFocus } from "../lib/tonnetz";
 
 type CoFKey = {
   id: string; // root text usable by parseRoot/spellScale
@@ -248,6 +249,7 @@ export function CircleOfFifthsTool({
   useEffect(() => {
     if (
       chordFocus &&
+      !isTonnetzFocus(chordFocus) &&
       (chordFocus.keyId !== activeKeyId || chordFocus.mode !== keyMode)
     ) {
       onChordFocus(null);

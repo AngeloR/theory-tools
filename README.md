@@ -1,6 +1,6 @@
 # Guitar Theory Tools
 
-This project is a **guitar-focused theory toolkit** for visualizing scales, modes, chords, and the circle of fifths on the fretboard. It emphasizes correct spelling and practical context so you can communicate clearly with other musicians and apply theory in real playing situations.
+This project is a **guitar-focused theory toolkit** for visualizing scales, modes, chords, the circle of fifths, and the Tonnetz (a map of smooth chord-to-chord voice leading) on the fretboard. It emphasizes correct spelling and practical context so you can communicate clearly with other musicians and apply theory in real playing situations.
 
 The app prioritizes:
 

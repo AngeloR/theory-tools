@@ -6,6 +6,7 @@ import { Fretboard, type CagedShapeId } from "./components/Fretboard";
 import type { ChordFocus } from "./lib/harmony";
 import { ModesTool, type ModeOption } from "./components/ModesTool";
 import { trackPendoEvent } from "./lib/pendo";
+import { TonnetzTool } from "./components/TonnetzTool";
 
 const STANDARD_TUNING = ["E", "B", "G", "D", "A", "E"] as const;
 const THEME_STORAGE_KEY = "guitar-theme";
@@ -14,7 +15,12 @@ const SCALE_STORAGE_KEY = "guitar-scale";
 const TUNING_STORAGE_KEY = "guitar-tuning";
 const SNAPSHOT_STORAGE_KEY = "guitar-snapshots";
 type Theme = "light" | "dark";
-type TabId = "circle" | "modes";
+type TabId = "circle" | "modes" | "tonnetz";
+const TABS: { id: TabId; label: string }[] = [
+  { id: "circle", label: "Circle of Fifths" },
+  { id: "modes", label: "Modes" },
+  { id: "tonnetz", label: "Tonnetz" },
+];
 type StoredSnapshot = {
   id: string;
   title: string;
@@ -313,20 +319,20 @@ export default function App() {
           </div>
         </div>
         <div className="headerActions">
-          <button
-            type="button"
-            className="tabSwitchButton"
-            onClick={() =>
-              setActiveTab((prev) => (prev === "circle" ? "modes" : "circle"))
-            }
-            aria-label={
-              activeTab === "circle"
-                ? "Switch to Modes"
-                : "Switch to Circle of Fifths"
-            }
-          >
-            {activeTab === "circle" ? "Switch to Modes" : "Switch to Circle of Fifths"}
-          </button>
+          <div className="tabSwitch" role="tablist" aria-label="Tools">
+            {TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                className={["tabSwitchOption", activeTab === tab.id ? "isSelected" : ""].join(" ")}
+                aria-selected={activeTab === tab.id}
+                onClick={() => setActiveTab(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             className="themeToggle"
@@ -361,6 +367,19 @@ export default function App() {
               modes={MODE_OPTIONS}
               onRootChange={handleModesRootChange}
               onModeChange={setScaleId}
+            />
+          </div>
+
+          <div className="tabPanel" hidden={activeTab !== "tonnetz"}>
+            <TonnetzTool
+              isActive={activeTab === "tonnetz"}
+              root={root}
+              scaleId={scaleId}
+              onChordFocus={setChordFocus}
+              onScaleSelect={(nextRoot, nextScaleId) => {
+                setRoot(nextRoot);
+                setScaleId(nextScaleId);
+              }}
             />
           </div>
         </div>
